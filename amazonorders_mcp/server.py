@@ -25,7 +25,6 @@ from amazonorders.exception import AmazonOrdersAuthError, AmazonOrdersBrowserNot
 from amazonorders.gift_cards import AmazonGiftCards, GiftCards
 from amazonorders.orders import AmazonOrders
 from amazonorders.paging import PagedResults
-from amazonorders.prime import AmazonPrime
 from amazonorders.session import AmazonSession
 from amazonorders.transactions import AmazonTransactions
 from mcp.server.mcpserver import Context, MCPServer
@@ -53,6 +52,7 @@ from amazonorders_mcp.oauth import (
     AuthorizationServerMetadataMiddleware,
     OwnerOAuthProvider,
 )
+from amazonorders_mcp.prime_payments import PrimePaymentHistory
 from amazonorders_mcp.schema import (
     ChargeMatches,
     GiftCardsPage,
@@ -618,7 +618,7 @@ def create_server(saved_session: Optional[SavedSession] = None,
             account: Annotated[Optional[str], ACCOUNT] = None
     ) -> PrimePaymentList:
         def get(amazon_session: AmazonSession) -> List[PrimePayment]:
-            return AmazonPrime(amazon_session).get_prime_payments()
+            return PrimePaymentHistory(amazon_session).get_prime_payments()
 
         payments = await run(get, site, account)
 

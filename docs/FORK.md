@@ -26,7 +26,8 @@ here, in separate files where possible, so upstream merges stay clean.
 | `scripts/deploy.py` | Run by the shared post-merge hook on `main`: installs the locked dependencies and stops the running server, so mcp-compat starts the new code. |
 | `uv.lock`, end of `pyproject.toml` | Exact versions, test tools, and black and pyright settings. |
 | `amazonorders_mcp/session.py` | The terminal sign-in command is this checkout's locked `amazon-orders`. Upstream suggests `uvx`, which runs the newest release unreviewed. |
-| `amazonorders_mcp/server.py` | Read-only tools set all four annotation hints. |
+| `amazonorders_mcp/server.py` | Read-only tools set all four annotation hints. `get_prime_payments` uses `prime_payments.py`. |
+| `amazonorders_mcp/prime_payments.py` | Reads refunds in the Prime payment history (negative `grand_total`, `is_refund`), which fail the whole call in `amazon-orders` 6.0.5, and skips rows with neither an amount nor an order number. Delete it once `amazon-orders` reads refunds. |
 | `tests/fork/` | Tests for the above. One fails when upstream adds a tool that isn't read-only. |
 | `.github/workflows/fork-ci.yml` | Tests on PRs. Upstream's workflows only run for `develop`. |
 
