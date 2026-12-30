@@ -76,6 +76,8 @@ amazonorders_mcp = ["schema.json", "favicon.ico"]
 version = { attr = "amazonorders_mcp.__version__" }
 
 [tool.pytest.ini_options]
+# Fork-local: where the tdd-guard Claude Code plugin reads results; elsewhere (CI) it falls back to the repo.
+tdd_guard_project_root = "/Users/Akseldkw/coding/mcp"
 junit_family = "legacy"
 addopts = [
     "-s",
@@ -127,3 +129,22 @@ warn_unreachable = true
 warn_unused_configs = true
 strict_equality = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "redundant-self", "truthy-bool", "unused-awaitable"]
+
+# Fork-local (see docs/FORK.md), at the end so upstream merges stay clean.
+[dependency-groups]
+fork = ["mypy", "pytest", "responses", "tdd-guard-pytest>=0.1"]
+
+[tool.uv]
+default-groups = ["fork"]
+
+[tool.black]
+line-length = 119
+# Upstream doesn't use black: reformatting its files would make every sync conflict.
+force-exclude = '^/(amazonorders_mcp|docs|mcpb|tests/unit|tests/unittestcase|scripts/(build|generate))'
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+include = ["amazonorders_mcp", "scripts/deploy.py", "tests/fork"]
+# Upstream checks its code with mypy only.
+ignore = ["tests/unit"]

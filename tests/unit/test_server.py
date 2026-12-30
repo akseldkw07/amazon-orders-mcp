@@ -20,7 +20,7 @@ from mcp.client import Client
 from amazonorders_mcp.schema import SCHEMA
 from amazonorders_mcp.server import AUTOMATED_SIGN_IN_DOCS_URL, CHARGE_PROMPT, CHARGE_WINDOW_DAYS, DEFAULT_LIMIT, \
     DELIVERIES_PROMPT, INSTRUCTIONS, INVOICE_LINKS_NOTE, RETURNS_PROMPT, SPENDING_PROMPT, create_server
-from amazonorders_mcp.session import HEADLESS_SIGN_IN_COMMAND, SIGN_IN_COMMAND, SIGN_IN_TIMEOUT
+from amazonorders_mcp.session import CLI_COMMAND, HEADLESS_SIGN_IN_COMMAND, SIGN_IN_COMMAND, SIGN_IN_TIMEOUT
 from tests.unittestcase import UnitTestCase
 
 #: What ``check_session`` says to do when the user isn't signed in to the default site.
@@ -282,7 +282,7 @@ class TestServer(UnitTestCase):
                      "error": None}
         signed_out = {"signed_in": False, "site": "https://www.amazon.de", "default": False,
                       "sign_in": "Offer to sign the user in with `sign_in` and `site` set to `amazon.de`, or they "
-                                 "can run `uvx amazon-orders --domain amazon.de login --browser` in a terminal.",
+                                 f"can run `{CLI_COMMAND} --domain amazon.de login --browser` in a terminal.",
                       "error": None}
         self.assertEqual({**signed_in, "sites": [signed_in, signed_out], "account": "default",
                           "accounts": ["default"]}, result.structured_content)
@@ -397,7 +397,7 @@ class TestServer(UnitTestCase):
 
         # THEN
         self.assert_tool_error(result, "There's no display where the server runs",
-                               "`uvx amazon-orders --domain amazon.de login`")
+                               f"`{CLI_COMMAND} --domain amazon.de login`")
         mock_browser_login.assert_not_called()
 
     @patch("amazonorders_mcp.server.has_display", return_value=False)
@@ -677,7 +677,7 @@ class TestServer(UnitTestCase):
 
         # THEN
         self.assert_tool_error(result, "There's no saved Amazon session.", "`site` set to `amazon.es`",
-                               "`uvx amazon-orders --domain amazon.es login --browser`")
+                               f"`{CLI_COMMAND} --domain amazon.es login --browser`")
 
     async def test_get_order_on_unknown_site(self):
         # WHEN

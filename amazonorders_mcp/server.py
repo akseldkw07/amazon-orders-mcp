@@ -147,7 +147,7 @@ INVOICE_LINKS_NOTE = ("These links change on every call and may only open in a b
 INVOICE_MIME_TYPES = {"html": "text/html", "pdf": "application/pdf"}
 
 #: The annotations every tool has, since none of them change anything on Amazon.
-READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=True)
+READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
 
 #: The annotations of ``sign_in``, which opens a browser window but changes nothing on Amazon.
 SIGN_IN = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
