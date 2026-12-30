@@ -14,3 +14,6 @@ build
 .env
 
 .dmypy.json
+
+# Fork-local
+.claude/

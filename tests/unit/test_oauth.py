@@ -30,6 +30,7 @@ from amazonorders_mcp.server import (
     create_server,
     main,
 )
+from amazonorders_mcp.session import CLI_COMMAND
 from tests.unittestcase import UnitTestCase
 
 BASE_URL = "http://127.0.0.1:8000"
@@ -362,7 +363,7 @@ class TestOAuth(UnitTestCase):
         # THEN
         self.assertTrue(result.is_error)
         self.assertIn("connected to the server remotely", result.content[0].text)
-        self.assertIn("`uvx amazon-orders login", result.content[0].text)
+        self.assertIn(f"`{CLI_COMMAND} login", result.content[0].text)
 
     def test_command_line_requires_token_with_public_url(self):
         # GIVEN
